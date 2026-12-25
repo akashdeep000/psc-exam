@@ -3,10 +3,20 @@ import { FACT_BY_ID, FACTS, MOCK_QUIZ } from '../data/gk'
 import type { useSoundEffects } from '../hooks/useSoundEffects'
 import type { useSpeech } from '../hooks/useSpeech'
 import { t } from '../lib/copy'
+import {
+  OPTION_LETTERS,
+  UI_SPEECH,
+  factAnswerKey,
+  factAnswerText,
+  factQuestionKey,
+  factQuestionText,
+  quizExplanationKey,
+  quizExplanationText,
+  quizPromptKey,
+  quizPromptText,
+} from '../lib/speechText'
 import { isWeak } from '../lib/srs'
-import type { Fact, Grade, Lang, LocalText, SprintState } from '../types'
-
-const OPTION_LETTERS = ['A', 'B', 'C', 'D']
+import type { Fact, Grade, SprintState } from '../types'
 
 export type QuizMode = 'mock' | 'weak'
 
@@ -38,12 +48,8 @@ export function QuizPage({
 }: QuizPageProps) {
   const { settings } = state
   const lang = settings.lang
-  const { speak, stop, hasVoiceFor } = speech
+  const { speak, stop } = speech
   const { playCorrect, playWrong, playReveal, playComplete } = sound
-
-  const englishFallback = lang === 'bn' && !hasVoiceFor('bn')
-  const speechLang: Lang = englishFallback ? 'en' : lang
-  const read = (text: LocalText) => (englishFallback ? text.en : text[lang])
 
   // ------------------------- 20-Q mock -------------------------
   const [mockStarted, setMockStarted] = useState(false)
@@ -72,22 +78,22 @@ export function QuizPage({
     ) {
       return
     }
-    const prompt = `${read(mockQuestion.q)}. ${mockQuestion.opts
-      .map((option, index) => `${OPTION_LETTERS[index]}: ${read(option)}`)
-      .join('. ')}`
-    speak(prompt, speechLang)
+    speak(
+      quizPromptText(mockQuestion, lang),
+      lang,
+      undefined,
+      quizPromptKey(mockQuestion.id),
+    )
     return () => stop()
-    // read() depends on lang/englishFallback, both covered by the deps below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     active,
     mode,
     mockStarted,
     mockDone,
     mockIndex,
+    mockQuestion,
     lang,
     settings.audio,
-    speechLang,
     speak,
     stop,
   ])
@@ -109,20 +115,30 @@ export function QuizPage({
       ...previous,
       [mockIndex]: optionIndex,
     }))
+    const explain = () =>
+      speak(
+        quizExplanationText(mockQuestion, lang),
+        lang,
+        isCorrect
+          ? undefined
+          : () =>
+              speak(
+                UI_SPEECH.added_weak[lang],
+                lang,
+                undefined,
+                'ui/added_weak',
+              ),
+        quizExplanationKey(mockQuestion.id),
+      )
+
     if (isCorrect) {
       grade(mockQuestion.factIds, 'good')
       playCorrect()
-      speak(
-        `${t(speechLang, 'correct')} ${read(mockQuestion.exp)}`,
-        speechLang,
-      )
+      speak(UI_SPEECH.correct[lang], lang, explain, 'ui/correct')
     } else {
       grade(mockQuestion.factIds, 'again')
       playWrong()
-      speak(
-        `${t(speechLang, 'notQuite')}. ${read(mockQuestion.exp)}`,
-        speechLang,
-      )
+      speak(UI_SPEECH.not_quite[lang], lang, explain, 'ui/not_quite')
     }
   }
 
@@ -175,19 +191,23 @@ export function QuizPage({
     ) {
       return
     }
-    speak(`${read(weakFact.q)}.`, speechLang)
+    speak(
+      factQuestionText(weakFact, lang),
+      lang,
+      undefined,
+      factQuestionKey(weakFact.id),
+    )
     return () => stop()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     active,
     mode,
     weakStarted,
     weakDone,
     weakIndex,
+    weakFact,
     weakFactId,
     lang,
     settings.audio,
-    speechLang,
     speak,
     stop,
   ])
@@ -209,7 +229,12 @@ export function QuizPage({
     if (!weakFact || weakRevealed) return
     setWeakRevealed(true)
     playReveal()
-    speak(`${read(weakFact.a)}. ${read(weakFact.hook)}`, speechLang)
+    speak(
+      factAnswerText(weakFact, lang),
+      lang,
+      undefined,
+      factAnswerKey(weakFact.id),
+    )
   }
 
   const answerWeak = (result: 'correct' | 'wrong') => {
@@ -222,12 +247,12 @@ export function QuizPage({
         correct: value.correct + 1,
       }))
       playCorrect()
-      speak(t(speechLang, 'correct'), speechLang)
+      speak(UI_SPEECH.correct[lang], lang, undefined, 'ui/correct')
     } else {
       grade([weakFact.id], 'again')
       setWeakStats((value) => ({ ...value, wrong: value.wrong + 1 }))
       playWrong()
-      speak(t(speechLang, 'addedToWeak'), speechLang)
+      speak(UI_SPEECH.added_weak[lang], lang, undefined, 'ui/added_weak')
     }
   }
 

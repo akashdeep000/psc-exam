@@ -20,18 +20,13 @@ export const UI = {
   playWithAudio: { en: 'Play with audio', bn: 'অডিওসহ চালান' },
   captionsOnly: { en: 'Captions only', bn: 'শুধু লেখা দেখুন' },
   firstTapHint: {
-    en: 'First tap unlocks browser speech. Use ↑ ↓, Space or swipe after starting.',
-    bn: 'প্রথম ট্যাপেই ব্রাউজারের ভয়েস চালু হবে। শুরু করার পর ↑ ↓, Space বা swipe ব্যবহার করুন।',
+    en: 'First tap starts the audio. Use ↑ ↓, Space or swipe after starting.',
+    bn: 'প্রথম ট্যাপেই অডিও শুরু হবে। শুরু করার পর ↑ ↓, Space বা সোয়াইপ ব্যবহার করুন।',
   },
-  noBnVoice: {
-    en: 'No Bengali voice is installed on this device. Audio will read the English version; Bengali captions stay visible.',
-    bn: 'এই ডিভাইসে বাংলা ভয়েস নেই। অডিওতে ইংরেজি সংস্করণ পড়া হবে; বাংলা লেখা দেখা যাবে।',
+  edgeVoiceReady: {
+    en: 'Edge Neural audio · English + বাংলা',
+    bn: 'এজ নিউরাল অডিও · English + বাংলা',
   },
-  noSpeechSupport: {
-    en: 'Browser speech is not available here. Reels will run as timed captions.',
-    bn: 'এই ব্রাউজারে ভয়েস চালু নেই। রিল নির্দিষ্ট সময়ে লেখাসহ চলবে।',
-  },
-  speechReady: { en: 'Browser voice ready', bn: 'ব্রাউজার ভয়েস প্রস্তুত' },
 
   think: { en: 'Think…', bn: 'ভাবুন…' },
   revealAnswer: { en: 'Reveal answer', bn: 'উত্তর দেখুন' },
@@ -163,18 +158,14 @@ export const UI = {
   },
   practiceWeak: { en: 'Practice weak', bn: 'দুর্বলগুলো অনুশীলন করুন' },
   settingsTitle: { en: 'Voice & settings', bn: 'ভয়েস ও সেটিংস' },
-  voiceLabel: { en: 'Voice', bn: 'ভয়েস' },
-  voiceAuto: { en: 'Auto (best available)', bn: 'অটো (সেরা উপলব্ধ)' },
-  voiceNoneBn: {
-    en: 'No Bengali voice installed — English audio will be used.',
-    bn: 'বাংলা ভয়েস নেই — ইংরেজি অডিও ব্যবহার হবে।',
-  },
+  voiceLabel: { en: 'Edge Neural voice', bn: 'এজ নিউরাল ভয়েস' },
   voiceHint: {
-    en: 'Voices come from your browser and device. English and Bengali availability varies by phone.',
-    bn: 'ভয়েস আপনার ব্রাউজার ও ডিভাইস থেকে আসে। ফোন অনুযায়ী ইংরেজি ও বাংলা ভয়েসের সুবিধা বদলাতে পারে।',
+    en: 'English: Neerja (en-IN) · বাংলা: Tanishaa (bn-IN). Microsoft Edge TTS audio is generated in advance and bundled, so it plays in Chrome, Safari, Firefox and Edge.',
+    bn: 'ইংরেজি: নীরজা (en-IN) · বাংলা: তনিষা (bn-IN)। মাইক্রোসফট এজ টিটিএস দিয়ে আগেই অডিও তৈরি করা, তাই Chrome, Safari, Firefox ও Edge-এ চলে।',
   },
+  testVoice: { en: 'Test Edge voice', bn: 'এজ ভয়েস শুনুন' },
   autoplayLabel: { en: 'Auto-advance reels', bn: 'রিল নিজে থেকে এগোবে' },
-  audioLabel: { en: 'Browser voice (TTS)', bn: 'ব্রাউজার ভয়েস (TTS)' },
+  audioLabel: { en: 'Neural audio', bn: 'নিউরাল অডিও' },
   sfxLabel: { en: 'Chimes & feedback sounds', bn: 'ঘণ্টা ও ফিডব্যাক শব্দ' },
   resetProgress: { en: 'Reset all progress', bn: 'সব অগ্রগতি মুছুন' },
   resetConfirm: {
@@ -182,7 +173,14 @@ export const UI = {
     bn: 'সব অগ্রগতি মুছবেন? সেটিংস থাকবে।',
   },
   resetDone: { en: 'Progress reset', bn: 'অগ্রগতি মুছে ফেলা হয়েছে' },
-  browserTts: { en: 'Browser TTS only · no audio files, no API key', bn: 'শুধু ব্রাউজার TTS · অডিও ফাইল নেই, API key নেই' },
+  browserTts: {
+    en: 'Edge TTS · bundled MP3 clips · no API key needed at runtime',
+    bn: 'এজ TTS · সঙ্গে থাকা MP3 অডিও · চলার সময় কোনো API key লাগে না',
+  },
+  audioFallbackNote: {
+    en: 'If an Edge clip cannot load, the app falls back to the browser voice (or captions).',
+    bn: 'কোনো এজ অডিও না চললে অ্যাপ ব্রাউজারের ভয়েস (বা লেখা) ব্যবহার করবে।',
+  },
 } as const
 
 export type UiKey = keyof typeof UI

@@ -77,7 +77,6 @@ export interface MissLoopItem {
 
 export interface Settings {
   lang: Lang;
-  voiceURI: string;
   rate: number;
   autoplay: boolean;
   audio: boolean;

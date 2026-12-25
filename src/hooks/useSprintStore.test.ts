@@ -40,7 +40,6 @@ describe('saved sprint state', () => {
 
     expect(state.settings).toEqual({
       lang: 'bn',
-      voiceURI: '',
       rate: 1.25,
       autoplay: false,
       audio: true,

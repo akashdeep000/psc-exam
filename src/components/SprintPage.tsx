@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   FACT_BY_ID,
   FACTS,
@@ -9,6 +9,7 @@ import {
 import { useNow } from '../hooks/useNow'
 import type { useSpeech } from '../hooks/useSpeech'
 import { t } from '../lib/copy'
+import { UI_SPEECH, SPEECH_VOICES } from '../lib/speechText'
 import { isDue, isMastered, isWeak } from '../lib/srs'
 import type { Settings, SprintState } from '../types'
 
@@ -144,7 +145,10 @@ export function SprintPage({
     }
   }
 
-  const noBnVoice = lang === 'bn' && !speech.hasVoiceFor('bn')
+  const stopSpeech = speech.stop
+  useEffect(() => {
+    return () => stopSpeech()
+  }, [stopSpeech])
 
   return (
     <section
@@ -374,31 +378,38 @@ export function SprintPage({
         </div>
 
         <div className="setting-row is-column">
-          <label htmlFor="voiceSelect">
+          <div>
             <strong>{t(lang, 'voiceLabel')}</strong>
-          </label>
-          <select
-            id="voiceSelect"
-            value={state.settings.voiceURI}
-            disabled={!speech.supported || speech.voiceOptions.length === 0}
-            onChange={(event) =>
-              updateSettings({ voiceURI: event.target.value })
+            <p className="micro">{t(lang, 'browserTts')}</p>
+          </div>
+          <div className="voice-card">
+            <div className="voice-row">
+              <span className="voice-flag">EN</span>
+              <span className="voice-name">Neerja</span>
+              <code>{SPEECH_VOICES.en}</code>
+            </div>
+            <div className="voice-row">
+              <span className="voice-flag is-bn">বাং</span>
+              <span className="voice-name">Tanishaa</span>
+              <code>{SPEECH_VOICES.bn}</code>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-block"
+            onClick={() =>
+              speech.speak(
+                UI_SPEECH.sample[lang],
+                lang,
+                undefined,
+                'ui/sample',
+              )
             }
           >
-            <option value="">{t(lang, 'voiceAuto')}</option>
-            {speech.voiceOptions.map((voice) => (
-              <option key={voice.voiceURI} value={voice.voiceURI}>
-                {voice.name} ({voice.lang})
-              </option>
-            ))}
-          </select>
-          {!speech.supported && (
-            <p className="voice-notice">{t(lang, 'noSpeechSupport')}</p>
-          )}
-          {speech.supported && noBnVoice && (
-            <p className="voice-notice">{t(lang, 'voiceNoneBn')}</p>
-          )}
+            🔊 {t(lang, 'testVoice')}
+          </button>
           <p className="micro">{t(lang, 'voiceHint')}</p>
+          <p className="micro">{t(lang, 'audioFallbackNote')}</p>
         </div>
 
         <div className="setting-row">

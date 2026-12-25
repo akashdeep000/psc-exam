@@ -107,7 +107,6 @@ export default function App() {
   const speech = useSpeech({
     enabled: state.settings.audio,
     lang,
-    voiceURI: state.settings.voiceURI,
     rate: state.settings.rate,
   })
   const sound = useSoundEffects(state.settings.sfx)

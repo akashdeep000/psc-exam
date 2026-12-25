@@ -15,11 +15,20 @@ import {
   buildReelQuiz,
   missLoopCountForReel,
 } from '../lib/reelQuiz'
+import {
+  UI_SPEECH,
+  factAnswerKey,
+  factAnswerText,
+  factQuestionKey,
+  factQuestionText,
+  quizExplanationKey,
+  quizExplanationText,
+  quizPromptKey,
+  quizPromptText,
+} from '../lib/speechText'
 import type {
   Fact,
   Grade,
-  Lang,
-  LocalText,
   QuizItem,
   Settings,
   SprintState,
@@ -133,15 +142,8 @@ export function ReelPlayer({
   const currentFact = facts[safeSceneIndex]
   const currentQuiz = quizItems[quizIndex]
 
-  const { speak, stop, supported, hasVoiceFor } = speech
+  const { speak, stop } = speech
   const { playReveal, playCorrect, playWrong, playComplete } = sound
-
-  const englishFallback = lang === 'bn' && !hasVoiceFor('bn')
-  const speechLang: Lang = englishFallback ? 'en' : lang
-  const spoken = useCallback(
-    (text: LocalText) => (englishFallback ? text.en : text[lang]),
-    [englishFallback, lang],
-  )
 
   const progressPercent = useMemo(() => {
     const totalSteps = facts.length + 1
@@ -251,20 +253,30 @@ export function ReelPlayer({
       if (cancelled) return
       setRevealed(true)
       playReveal()
-      const answerText = `${spoken(currentFact.a)}. ${spoken(currentFact.hook)}`
-      const spoke = speak(answerText, speechLang, () => {
-        if (!cancelled && settings.autoplay) later(advance, 1200)
-      })
+      const answerText = factAnswerText(currentFact, lang)
+      const spoke = speak(
+        answerText,
+        lang,
+        () => {
+          if (!cancelled && settings.autoplay) later(advance, 1200)
+        },
+        factAnswerKey(currentFact.id),
+      )
       if (!spoke && settings.autoplay) {
         later(advance, Math.max(2600, answerText.split(/\s+/).length * 210))
       }
     }
 
-    const questionText = `${spoken(currentFact.q)}.`
-    const spoke = speak(questionText, speechLang, () => {
-      if (cancelled) return
-      if (settings.autoplay) later(reveal, 650)
-    })
+    const questionText = factQuestionText(currentFact, lang)
+    const spoke = speak(
+      questionText,
+      lang,
+      () => {
+        if (cancelled) return
+        if (settings.autoplay) later(reveal, 650)
+      },
+      factQuestionKey(currentFact.id),
+    )
 
     if (!spoke && settings.autoplay) {
       later(reveal, 1300 + questionText.split(/\s+/).length * 160)
@@ -289,8 +301,6 @@ export function ReelPlayer({
     settings.autoplay,
     settings.audio,
     settings.rate,
-    speechLang,
-    spoken,
     startQuiz,
     speak,
     stop,
@@ -312,12 +322,14 @@ export function ReelPlayer({
 
     const prompt =
       currentQuiz.kind === 'mcq'
-        ? `${spoken(currentQuiz.question.q)}. ${currentQuiz.question.opts
-            .map((option, index) => `${OPTION_LETTERS[index]}: ${spoken(option)}`)
-            .join('. ')}`
-        : spoken(currentQuiz.fact.q)
+        ? quizPromptText(currentQuiz.question, lang)
+        : factQuestionText(currentQuiz.fact, lang)
+    const clipKey =
+      currentQuiz.kind === 'mcq'
+        ? quizPromptKey(currentQuiz.question.id)
+        : factQuestionKey(currentQuiz.fact.id)
 
-    speak(prompt, speechLang)
+    speak(prompt, lang, undefined, clipKey)
     return () => stop()
   }, [
     active,
@@ -329,8 +341,6 @@ export function ReelPlayer({
     currentQuiz,
     lang,
     settings.audio,
-    speechLang,
-    spoken,
     speak,
     stop,
   ])
@@ -389,10 +399,12 @@ export function ReelPlayer({
     stop()
     setRevealed(true)
     playReveal()
-    if (started && settings.audio) {
+    if (started) {
       speak(
-        `${spoken(currentFact.a)}. ${spoken(currentFact.hook)}`,
-        speechLang,
+        factAnswerText(currentFact, lang),
+        lang,
+        undefined,
+        factAnswerKey(currentFact.id),
       )
     }
   }
@@ -442,14 +454,34 @@ export function ReelPlayer({
     setSelectedOption(optionIndex)
     setFeedback(isCorrect ? 'correct' : 'wrong')
 
+    const question = currentQuiz.question
+    const speakExplanation = () => {
+      speak(
+        quizExplanationText(question, lang),
+        lang,
+        isCorrect
+          ? undefined
+          : () =>
+              speak(
+                UI_SPEECH.missed_returns[lang],
+                lang,
+                undefined,
+                'ui/missed_returns',
+              ),
+        quizExplanationKey(question.id),
+      )
+    }
+
     if (isCorrect) {
       grade(currentQuiz.factIds, 'good')
       if (currentQuiz.isMissLoop) clearMiss(currentQuiz.key)
       setSession((value) => ({ ...value, correct: value.correct + 1 }))
       playCorrect()
       speak(
-        `${t(speechLang, 'correct')} ${spoken(currentQuiz.question.exp)}`,
-        speechLang,
+        UI_SPEECH.correct[lang],
+        lang,
+        speakExplanation,
+        'ui/correct',
       )
     } else {
       grade(currentQuiz.factIds, 'again')
@@ -461,11 +493,10 @@ export function ReelPlayer({
       }))
       playWrong()
       speak(
-        `${t(speechLang, 'notQuite')}. ${spoken(currentQuiz.question.exp)}. ${t(
-          speechLang,
-          'missedReturns',
-        )}`,
-        speechLang,
+        UI_SPEECH.not_quite[lang],
+        lang,
+        speakExplanation,
+        'ui/not_quite',
       )
     }
   }
@@ -475,8 +506,10 @@ export function ReelPlayer({
     setRecallRevealed(true)
     playReveal()
     speak(
-      `${spoken(currentQuiz.fact.a)}. ${spoken(currentQuiz.fact.hook)}`,
-      speechLang,
+      factAnswerText(currentQuiz.fact, lang),
+      lang,
+      undefined,
+      factAnswerKey(currentQuiz.fact.id),
     )
   }
 
@@ -496,7 +529,7 @@ export function ReelPlayer({
       if (currentQuiz.isMissLoop) clearMiss(currentQuiz.key)
       setSession((value) => ({ ...value, correct: value.correct + 1 }))
       playCorrect()
-      speak(t(speechLang, 'correct'), speechLang)
+      speak(UI_SPEECH.correct[lang], lang, undefined, 'ui/correct')
     } else {
       grade(currentQuiz.factIds, 'again')
       scheduleMiss(currentQuiz, selectedReelIndex)
@@ -506,7 +539,12 @@ export function ReelPlayer({
         missed: value.missed + 1,
       }))
       playWrong()
-      speak(t(speechLang, 'missedReturns'), speechLang)
+      speak(
+        UI_SPEECH.missed_returns[lang],
+        lang,
+        undefined,
+        'ui/missed_returns',
+      )
     }
   }
 
@@ -557,14 +595,11 @@ export function ReelPlayer({
       ) {
         return
       }
-      // A button focused with Tab keeps its normal Space/Enter behaviour.
-      // After a mouse/touch click, keep the reel shortcuts active instead.
-      if (
-        !pointerModeRef.current &&
-        target &&
-        (target.tagName === 'BUTTON' || target.tagName === 'A')
-      ) {
-        return
+      // Buttons outside the reel (header, bottom nav) keep their own keys.
+      // Inside the reel, a button focused with Tab keeps Space/Enter too;
+      // after a mouse/touch click the reel shortcuts stay active instead.
+      if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) {
+        if (!target.closest('.reel-stage') || !pointerModeRef.current) return
       }
       if (playlistOpen) {
         if (event.key === 'Escape') setPlaylistOpen(false)
@@ -629,8 +664,6 @@ export function ReelPlayer({
   const autoRunning = started && !paused && settings.autoplay
   const nextIndex = (selectedReelIndex + 1) % REELS.length
   const nextReel = REELS[nextIndex]
-  const isBengaliWithoutVoice = lang === 'bn' && !hasVoiceFor('bn')
-  const showVoiceNotice = isBengaliWithoutVoice || !supported
 
   return (
     <section
@@ -759,13 +792,9 @@ export function ReelPlayer({
                 {t(lang, 'captionsOnly')}
               </button>
             </div>
-            {showVoiceNotice && (
-              <p className="voice-notice" role="note">
-                {!supported
-                  ? t(lang, 'noSpeechSupport')
-                  : t(lang, 'noBnVoice')}
-              </p>
-            )}
+            <p className="eyebrow edge-voice-note">
+              {t(lang, 'edgeVoiceReady')}
+            </p>
             <p className="micro center">{t(lang, 'firstTapHint')}</p>
           </div>
         ) : phase === 'facts' && currentFact ? (

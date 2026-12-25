@@ -13,7 +13,6 @@ export const STATE_VERSION = 1
 
 export const DEFAULT_SETTINGS: Settings = {
   lang: 'en',
-  voiceURI: '',
   rate: 1,
   autoplay: true,
   audio: true,
@@ -50,8 +49,6 @@ export function sanitizeState(raw: unknown): SprintState {
 
   const settings: Settings = {
     lang,
-    voiceURI:
-      typeof rawSettings.voiceURI === 'string' ? rawSettings.voiceURI : '',
     rate,
     autoplay: rawSettings.autoplay !== false,
     audio: rawSettings.audio !== false,
@@ -220,21 +217,14 @@ export function useSprintStore(): { state: SprintState } & SprintActions {
   }, [])
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
-    setState((prev) => {
-      const languageChanged =
-        patch.lang !== undefined && patch.lang !== prev.settings.lang
-      return {
-        ...prev,
-        settings: {
-          ...prev.settings,
-          ...patch,
-          ...(languageChanged && patch.voiceURI === undefined
-            ? { voiceURI: '' }
-            : {}),
-        },
-        updatedAt: Date.now(),
-      }
-    })
+    setState((prev) => ({
+      ...prev,
+      settings: {
+        ...prev.settings,
+        ...patch,
+      },
+      updatedAt: Date.now(),
+    }))
   }, [])
 
   const recordMock = useCallback((score: number) => {

@@ -15,7 +15,7 @@ pnpm install
 pnpm dev        # http://localhost:5173
 pnpm build      # type-check + production build + PWA service worker
 pnpm preview    # serve the built app
-pnpm test       # Vitest (data integrity, Miss-Loop, SRS, saved state)
+pnpm test       # Vitest (data integrity, 710 audio clips, Miss-Loop, SRS, saved state)
 pnpm lint       # oxlint
 ```
 
@@ -24,7 +24,7 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` builds with `VITE_
 ## What's inside
 
 - **31 reels / 142 facts** from both attached memory-hub pages, with English and বাংলা text.
-- **Audio with browser TTS only** — the Web Speech API (`speechSynthesis`), no audio files and no API key. Voice, speed and language are adjustable.
+- **Edge Neural TTS audio** — Microsoft Edge online TTS voices: English **Neerja** (`en-IN-NeerjaNeural`) and বাংলা **Tanishaa** (`bn-IN-TanishaaNeural`). The 710 MP3 clips are generated in advance and bundled, so playback works in Chrome, Safari, Firefox and Edge with no API key at runtime.
 - **Reel controls** — play/pause, previous/next, **0.85× / 1× / 1.25×**, auto-advance on/off, swipe up/down, `↑`/`↓` (also `←`/`→`), `Space` pause/resume, `R` reveal.
 - **Mnemonic hook at the bottom of every reel**, e.g. *“Food = Rome [FAO/WFP] · Money = DC [World Bank/IMF]”*.
 - **Quick quiz after every reel** — curated PYQ-style MCQs plus self-graded recall checks.
@@ -32,7 +32,7 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` builds with `VITE_
 - **20-Q Rapid Mock** with +1 / −0.25 scoring and a review list.
 - **Weak Drill** for facts you missed, plus a searchable **Fact Library** with a “Hide answers” active-recall mode.
 - **4-Hour Sprint** page with a progress ring, route, weak-fact list, Miss-Loop queue and all settings.
-- **PWA** — installable, precached and verified to load offline after the first visit.
+- **PWA** — installable, precached and verified to load offline after the first visit. Heard audio clips are cached at runtime by the service worker.
 - Progress, settings and Miss-Loop queue are saved in `localStorage`.
 
 ## Data and content
@@ -40,13 +40,23 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` builds with `VITE_
 - `src/data/source.en.json` and `src/data/source.bn.json` are the `FACTS`, `QUIZ`, `TIMELINE` and `WEIGHTAGE` arrays extracted from the two supplied HTML files.
 - `src/data/gk.ts` merges them into `FACTS`, adds the extra facts that only appeared in the visual sections (Census 2011 bars, WB parks map, ISRO rail, ancient/medieval cards), defines the 31 reel groupings and mnemonics, and adds 13 reel-specific MCQs to the 20 original ones.
 - The 20-Q Rapid Mock uses only the original 20 questions. `QUIZ` contains all 33 questions used by reel quizzes.
+- `public/audio/` contains 710 Edge TTS clips: 568 fact clips (142 facts × 2 languages × question/answer), 132 quiz clips (33 questions × 2 languages × prompt/explanation) and 10 UI clips.
 
-### Voice notes
+### Edge TTS audio
 
-- Voices come from the browser/OS. Android Chrome and iOS Safari usually expose English voices; Bengali voice availability depends on the device.
-- If বাংলা is selected but no Bengali voice exists, the UI says so and the app speaks the English version while keeping the Bengali captions on screen.
-- The first tap on “Play with audio” unlocks browser speech. Browsers may still pause TTS when the tab is sent to the background.
-- Speech is capped by a watchdog timer, so a browser that never fires `onend` cannot freeze a reel.
+- The app speaks with **Edge Neural TTS** clips played as `<audio>` elements, with the 0.85× / 1× / 1.25× speed control applied through `playbackRate`.
+- Voices: English `en-IN-NeerjaNeural`, Bengali `bn-IN-TanishaaNeural`.
+- Regenerate the clips (only when content or voices change) with the maintained Python `edge-tts` CLI:
+
+  ```bash
+  pip install edge-tts
+  EDGE_TTS_BIN=edge-tts pnpm generate:audio            # skip existing valid clips
+  EDGE_TTS_BIN=edge-tts pnpm generate:audio --force    # rebuild all 710
+  ```
+
+  Optional flags: `--concurrency=4` and `--only=ui` / `--only=facts/wb26_gov`.
+- Edge TTS uses a WebSocket with custom headers. The npm package `edge-tts-universal` v1.4.0 notes that its browser build only works inside Microsoft Edge, and its current Node build receives HTTP 403 from the service. Synthesizing at build time with the maintained `edge-tts` implementation and shipping static MP3s avoids that limitation completely.
+- Runtime fallback: if an Edge clip is missing or cannot load (for example an uncached clip while offline), the app falls back to the browser's own speech synthesis for the same text, and then to timed captions.
 
 ## Project structure
 
@@ -60,11 +70,14 @@ src/
     Library.tsx          searchable fact library, hide-answer mode
     SprintPage.tsx       4-hour route, stats, Miss-Loop queue, settings/reset
   hooks/
-    useSpeech.ts          Web Speech API wrapper, voice selection, fallback + watchdog
+    useSpeech.ts          Edge TTS audio playback + Web Speech fallback + watchdog
     useSoundEffects.ts   tiny Web Audio chimes
     useSprintStore.ts     localStorage persistence and actions
+    useNow.ts             clock for due/weak status
   lib/
     reelQuiz.ts           reel quiz building + Miss-Loop scheduling
+    speechText.ts         Edge voices, spoken text and deterministic clip keys
+    audio.ts               clip URL under Vite's base path
     srs.ts                 short-interval spaced repetition (1m / 8m / 30m / 2h)
     copy.ts                bilingual UI strings
   data/
@@ -72,7 +85,11 @@ src/
     source.en.json       original English data
     source.bn.json       original Bengali data
   types.ts
+scripts/
+  generate-audio.mjs      Edge TTS clip generator (Vite SSR + edge-tts CLI)
+  audio.test.ts           verifies all 710 clips exist and are non-empty
 public/
+  audio/                   bundled Edge Neural TTS MP3 clips
   icon-192.png, icon-512.png, apple-touch-icon.png, favicon.svg
 ```
 

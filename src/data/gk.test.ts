@@ -6,7 +6,8 @@ describe('GK data integrity', () => {
   it('has unique facts', () => {
     const ids = FACTS.map((fact) => fact.id)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(FACTS.length).toBeGreaterThanOrEqual(140)
+    expect(FACTS.length).toBe(142)
+    expect(REELS.length).toBe(31)
   })
 
   it('gives every fact a complete English and Bengali entry', () => {
@@ -50,7 +51,7 @@ describe('GK data integrity', () => {
   })
 
   it('has valid quiz questions', () => {
-    expect(QUIZ.length).toBeGreaterThanOrEqual(33)
+    expect(QUIZ.length).toBe(33)
     const ids = new Set<string>()
     const factIds = new Set(FACTS.map((fact) => fact.id))
 
