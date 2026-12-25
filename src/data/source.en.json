@@ -1,0 +1,1241 @@
+{
+  "FACTS": [
+    {
+      "id": "wb26_gov",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "WB Governor (2026)",
+      "a": "R. N. Ravi",
+      "hook": "22nd Governor · March 2026 (succeeded C. V. Ananda Bose)"
+    },
+    {
+      "id": "wb26_cm",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "WB Chief Minister (2026)",
+      "a": "Suvendu Adhikari",
+      "hook": "May 2026 · 18th Assembly (294 seats)"
+    },
+    {
+      "id": "wb26_spk",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "WB Assembly Speaker",
+      "a": "Rathindra Bose",
+      "hook": "18th West Bengal Legislative Assembly"
+    },
+    {
+      "id": "wb26_cj",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "Calcutta HC Chief Justice",
+      "a": "Justice R. V. Ghuge",
+      "hook": "Ravindra Vithalrao Ghuge · sworn in Sept 2026"
+    },
+    {
+      "id": "wb26_ann",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "Annapurna Yojana (WB)",
+      "a": "₹3,000 / month DBT",
+      "hook": "Women 25–60 yrs · replaced Lakshmir Bhandar"
+    },
+    {
+      "id": "wb26_ayush",
+      "cat": "ca",
+      "group": "wb26",
+      "q": "WB Health Scheme Update",
+      "a": "Ayushman Bharat + Swasthya Sathi",
+      "hook": "State integrated into PM-JAY"
+    },
+    {
+      "id": "in_vp",
+      "cat": "ca",
+      "group": "india",
+      "q": "Vice President of India",
+      "a": "C. P. Radhakrishnan",
+      "hook": "15th VP · Sept 2025 (ex-officio RS Chairman)"
+    },
+    {
+      "id": "in_cji",
+      "cat": "ca",
+      "group": "india",
+      "q": "Chief Justice of India",
+      "a": "Justice Surya Kant",
+      "hook": "53rd CJI · Nov 2025"
+    },
+    {
+      "id": "in_rbi",
+      "cat": "ca",
+      "group": "india",
+      "q": "RBI Governor",
+      "a": "Sanjay Malhotra",
+      "hook": "RBI founded 1 Apr 1935 · nat. 1 Jan 1949 · Mumbai"
+    },
+    {
+      "id": "in_cec",
+      "cat": "ca",
+      "group": "india",
+      "q": "Chief Election Commissioner",
+      "a": "Gyanesh Kumar",
+      "hook": "26th CEC · Feb 2025"
+    },
+    {
+      "id": "in_isro",
+      "cat": "ca",
+      "group": "india",
+      "q": "ISRO Chairman",
+      "a": "Dr. V. Narayanan",
+      "hook": "Also Secy, Dept. of Space"
+    },
+    {
+      "id": "sp_fifa",
+      "cat": "ca",
+      "group": "sports",
+      "q": "FIFA World Cup 2026",
+      "a": "Spain beat Argentina (1–0 ET)",
+      "hook": "Host: USA, Canada, Mexico · first 48-team WC"
+    },
+    {
+      "id": "sp_t20",
+      "cat": "ca",
+      "group": "sports",
+      "q": "ICC Men's T20 WC 2026",
+      "a": "India beat New Zealand",
+      "hook": "By 96 runs · Host: India & SL · Back-to-back titles!"
+    },
+    {
+      "id": "sp_ct",
+      "cat": "ca",
+      "group": "sports",
+      "q": "ICC Champions Trophy 2025",
+      "a": "India beat New Zealand",
+      "hook": "Final in Dubai · India 3rd title"
+    },
+    {
+      "id": "sp_wodi",
+      "cat": "ca",
+      "group": "sports",
+      "q": "Women's ODI WC 2025",
+      "a": "India beat South Africa",
+      "hook": "By 52 runs · Navi Mumbai · Maiden title!"
+    },
+    {
+      "id": "sp_ag",
+      "cat": "ca",
+      "group": "sports",
+      "q": "Asian Games 2026",
+      "a": "China 1st · India 4th (85)",
+      "hook": "Aichi-Nagoya, Japan · India: 21G, 27S, 37B"
+    },
+    {
+      "id": "sp_ipl",
+      "cat": "ca",
+      "group": "sports",
+      "q": "IPL 2026 Winner",
+      "a": "RCB beat Gujarat Titans",
+      "hook": "Royal Challengers Bengaluru"
+    },
+    {
+      "id": "sl_ao",
+      "cat": "ca",
+      "group": "slams",
+      "q": "Australian Open 2026",
+      "a": "Alcaraz · Rybakina",
+      "hook": "Hard · Alcaraz completed Career Slam!"
+    },
+    {
+      "id": "sl_fo",
+      "cat": "ca",
+      "group": "slams",
+      "q": "French Open 2026",
+      "a": "Zverev · Mirra Andreeva",
+      "hook": "Clay · Roland Garros"
+    },
+    {
+      "id": "sl_wm",
+      "cat": "ca",
+      "group": "slams",
+      "q": "Wimbledon 2026",
+      "a": "Sinner · Linda Nosková",
+      "hook": "Grass · London"
+    },
+    {
+      "id": "sl_us",
+      "cat": "ca",
+      "group": "slams",
+      "q": "US Open 2026",
+      "a": "Zverev · Rybakina",
+      "hook": "Hard · New York (repeats!)"
+    },
+    {
+      "id": "aw_nmed",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Medicine 2026",
+      "a": "Deisseroth, Hegemann, Nagel",
+      "hook": "Optogenetics"
+    },
+    {
+      "id": "aw_nphy",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Physics 2026",
+      "a": "Francis Halzen",
+      "hook": "2026 Physics laureate"
+    },
+    {
+      "id": "aw_nchm",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Chemistry 2026",
+      "a": "Henri Kagan & Kenso Soai",
+      "hook": "Asymmetric autocatalysis"
+    },
+    {
+      "id": "aw_nlit",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Literature 2026",
+      "a": "Anne Carson (Canada)",
+      "hook": "Poet & essayist"
+    },
+    {
+      "id": "aw_npce",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Peace 2026",
+      "a": "Navi Pillay",
+      "hook": "International law & human rights"
+    },
+    {
+      "id": "aw_necn",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Nobel Economics 2026",
+      "a": "Robert Hall & M. Woodford",
+      "hook": "Economic Sciences"
+    },
+    {
+      "id": "aw_pv",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Padma Vibhushan 2026 (5)",
+      "a": "Dharmendra*, K.T. Thomas, Achuthanandan*, N. Rajam, P. Narayanan",
+      "hook": "*Posthumous · Announced Republic Day 2026"
+    },
+    {
+      "id": "aw_br",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Bharat Ratna 2025/2026",
+      "a": "None awarded",
+      "hook": "Last 2024: Karpoori, Advani, Charan Singh, Narasimha Rao, Swaminathan"
+    },
+    {
+      "id": "aw_bk",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Booker / Intl Booker 2026",
+      "a": "M. John Harrison / Yáng Shuāng-zǐ",
+      "hook": "End of Everything / Taiwan Travelogue"
+    },
+    {
+      "id": "aw_dsp",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Dadasaheb Phalke Award",
+      "a": "Anant Nag",
+      "hook": "72nd National Film Awards (Sept 2026)"
+    },
+    {
+      "id": "aw_osc",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Oscars 2026 Best Picture",
+      "a": "One Battle After Another",
+      "hook": "98th Academy Awards · Dir. P. T. Anderson"
+    },
+    {
+      "id": "aw_jn",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Jnanpith Award (59th / 60th)",
+      "a": "Vinod Kumar Shukla · R. Vairamuthu",
+      "hook": "59th (2024) Hindi · 60th (2025) Tamil"
+    },
+    {
+      "id": "aw_kr",
+      "cat": "ca",
+      "group": "awards",
+      "q": "Khel Ratna (Last 4 — 2024)",
+      "a": "Manu Bhaker · Gukesh · Harmanpreet · Praveen Kumar",
+      "hook": "None conferred for 2025"
+    },
+    {
+      "id": "aw_un",
+      "cat": "ca",
+      "group": "awards",
+      "q": "India UNESCO & Ramsar (2026)",
+      "a": "45 UNESCO · 103 Ramsar Sites",
+      "hook": "Latest UNESCO: Sarnath (UP, Jul '26) · WB Sundarban = largest Ramsar!"
+    },
+    {
+      "id": "sm_g20",
+      "cat": "ca",
+      "group": "summits",
+      "q": "G20 Summit 2026",
+      "a": "USA (Miami, Florida)",
+      "hook": "2026 host"
+    },
+    {
+      "id": "sm_br",
+      "cat": "ca",
+      "group": "summits",
+      "q": "BRICS Summit 2026",
+      "a": "India (New Delhi)",
+      "hook": "Hosted by India!"
+    },
+    {
+      "id": "sm_cop",
+      "cat": "ca",
+      "group": "summits",
+      "q": "COP31 Climate Summit",
+      "a": "Türkiye (Antalya)",
+      "hook": "Australia presiding negotiations"
+    },
+    {
+      "id": "wbs_an",
+      "cat": "wb",
+      "group": "wbsym",
+      "q": "State Animal",
+      "a": "Fishing Cat (Baghrol)",
+      "hook": "Prionailurus viverrinus"
+    },
+    {
+      "id": "wbs_bd",
+      "cat": "wb",
+      "group": "wbsym",
+      "q": "State Bird",
+      "a": "White-throated Kingfisher",
+      "hook": "Halcyon smyrnensis"
+    },
+    {
+      "id": "wbs_tr",
+      "cat": "wb",
+      "group": "wbsym",
+      "q": "State Tree",
+      "a": "Chatim (Blackboard Tree)",
+      "hook": "Alstonia scholaris"
+    },
+    {
+      "id": "wbs_fl",
+      "cat": "wb",
+      "group": "wbsym",
+      "q": "State Flower",
+      "a": "Shiuli (Night Jasmine)",
+      "hook": "Nyctanthes arbor-tristis"
+    },
+    {
+      "id": "wbs_fs",
+      "cat": "wb",
+      "group": "wbsym",
+      "q": "State Fish",
+      "a": "Ilish / Hilsa",
+      "hook": "Tenualosa ilisha"
+    },
+    {
+      "id": "rf_atm",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Atmiya Sabha (1815)",
+      "a": "Raja Ram Mohan Roy",
+      "hook": "Precursor to Brahmo Samaj"
+    },
+    {
+      "id": "rf_brm",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Brahmo Samaj (1828)",
+      "a": "Raja Ram Mohan Roy",
+      "hook": "Calcutta · Abolition of Sati (1829)"
+    },
+    {
+      "id": "rf_ttv",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Tattvabodhini Sabha (1839)",
+      "a": "Debendranath Tagore",
+      "hook": "Revived Brahmo movement"
+    },
+    {
+      "id": "rf_prt",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Prarthana Samaj (1867)",
+      "a": "Atmaram Pandurang · Ranade",
+      "hook": "Oct '26 Misc: Chief architect M. G. Ranade!"
+    },
+    {
+      "id": "rf_sat",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Satyashodhak Samaj (1873)",
+      "a": "Jyotirao Phule",
+      "hook": "Maharashtra · Anti-caste reform"
+    },
+    {
+      "id": "rf_ary",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Arya Samaj (1875)",
+      "a": "Swami Dayanand Saraswati",
+      "hook": "\"Go back to the Vedas\""
+    },
+    {
+      "id": "rf_rkm",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Ramakrishna Mission (1897)",
+      "a": "Swami Vivekananda",
+      "hook": "Belur Math, Howrah"
+    },
+    {
+      "id": "rf_yb",
+      "cat": "hist",
+      "group": "reforms",
+      "q": "Young Bengal Movement",
+      "a": "Henry Louis Vivian Derozio",
+      "hook": "Hindu College, Calcutta"
+    },
+    {
+      "id": "rv_ind",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Indigo Revolt (1859–60)",
+      "a": "vs. Foreign Planters",
+      "hook": "Oct '26 Misc PYQ · Digambar & Bishnu Biswas"
+    },
+    {
+      "id": "rv_nil",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Nil Darpan (Play)",
+      "a": "Dinabandhu Mitra",
+      "hook": "Eng translation: Michael Madhusudan Dutt"
+    },
+    {
+      "id": "rv_san",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Santhal Rebellion (1855–56)",
+      "a": "Sidhu & Kanhu Murmu",
+      "hook": "Hool · Rajmahal Hills"
+    },
+    {
+      "id": "rv_mun",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Munda Ulgulan (1899–1900)",
+      "a": "Birsa Munda",
+      "hook": "Dharti Aba"
+    },
+    {
+      "id": "rv_sny",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Sanyasi Revolt Book",
+      "a": "Anandamath",
+      "hook": "Bankim Chandra Chattopadhyay (Vande Mataram)"
+    },
+    {
+      "id": "rv_an",
+      "cat": "hist",
+      "group": "revolts",
+      "q": "Anushilan Samiti / Jugantar",
+      "a": "Bengal Revolutionary Groups",
+      "hook": "Early 1900s armed struggle"
+    },
+    {
+      "id": "dn_bn",
+      "cat": "static",
+      "group": "dances",
+      "q": "Bharatanatyam",
+      "a": "Tamil Nadu",
+      "hook": "Oldest classical form"
+    },
+    {
+      "id": "dn_kl",
+      "cat": "static",
+      "group": "dances",
+      "q": "Kathakali",
+      "a": "Kerala",
+      "hook": "Story-play · heavy makeup"
+    },
+    {
+      "id": "dn_mo",
+      "cat": "static",
+      "group": "dances",
+      "q": "Mohiniyattam ★",
+      "a": "Kerala",
+      "hook": "Asked in Nov 2024 Clerkship!"
+    },
+    {
+      "id": "dn_ku",
+      "cat": "static",
+      "group": "dances",
+      "q": "Kuchipudi",
+      "a": "Andhra Pradesh",
+      "hook": "Village Kuchipudi"
+    },
+    {
+      "id": "dn_od",
+      "cat": "static",
+      "group": "dances",
+      "q": "Odissi",
+      "a": "Odisha",
+      "hook": "Tribhanga posture"
+    },
+    {
+      "id": "dn_mn",
+      "cat": "static",
+      "group": "dances",
+      "q": "Manipuri",
+      "a": "Manipur",
+      "hook": "Raas Leela"
+    },
+    {
+      "id": "dn_kt",
+      "cat": "static",
+      "group": "dances",
+      "q": "Kathak",
+      "a": "Uttar Pradesh / N. India",
+      "hook": "Storyteller (\"katha\")"
+    },
+    {
+      "id": "dn_st",
+      "cat": "static",
+      "group": "dances",
+      "q": "Sattriya",
+      "a": "Assam",
+      "hook": "Sankardev · newest (2000)"
+    },
+    {
+      "id": "hq_gva",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Geneva (Switzerland)",
+      "a": "WHO · ILO · WTO · WMO · ITU",
+      "hook": "Health, Labor, Trade, Weather, Telecom"
+    },
+    {
+      "id": "hq_par",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Paris (France)",
+      "a": "UNESCO · OECD",
+      "hook": "Education/Culture & Economy"
+    },
+    {
+      "id": "hq_vie",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Vienna (Austria)",
+      "a": "IAEA · OPEC · UNIDO",
+      "hook": "Energy/Atomic/Oil/Industry"
+    },
+    {
+      "id": "hq_rom",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Rome (Italy)",
+      "a": "FAO · WFP",
+      "hook": "Memory hook: Food = Rome (pizza/pasta!)"
+    },
+    {
+      "id": "hq_ny",
+      "cat": "static",
+      "group": "hqs",
+      "q": "New York (USA)",
+      "a": "UN · UNICEF · UNDP",
+      "hook": "Headquarters + Kids + Development"
+    },
+    {
+      "id": "hq_dc",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Washington D.C. (USA)",
+      "a": "World Bank · IMF",
+      "hook": "Memory hook: Money = DC"
+    },
+    {
+      "id": "hq_hag",
+      "cat": "static",
+      "group": "hqs",
+      "q": "The Hague (Netherlands)",
+      "a": "ICJ (World Court)",
+      "hook": "Only main UN organ outside NY"
+    },
+    {
+      "id": "hq_reg",
+      "cat": "static",
+      "group": "hqs",
+      "q": "Asia / Env Hubs",
+      "a": "SAARC: Kathmandu · ASEAN: Jakarta · UNEP: Nairobi · IUCN/WWF: Gland",
+      "hook": "4 super-common exam lines"
+    },
+    {
+      "id": "ri_ga",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Ganga",
+      "a": "Gangotri (Gaumukh)",
+      "hook": "Bhagirathi + Alaknanda meet at Devprayag"
+    },
+    {
+      "id": "ri_br",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Brahmaputra",
+      "a": "Angsi Glacier (Tibet)",
+      "hook": "Called Yarlung Tsangpo in Tibet"
+    },
+    {
+      "id": "ri_nr",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Narmada",
+      "a": "Amarkantak (MP)",
+      "hook": "West-flowing · rift valley · Arabian Sea"
+    },
+    {
+      "id": "ri_go",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Godavari",
+      "a": "Trimbakeshwar (MH)",
+      "hook": "Dakshin Ganga · longest peninsular river"
+    },
+    {
+      "id": "ri_kr",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Krishna",
+      "a": "Mahabaleshwar (MH)",
+      "hook": "East-flowing · Bay of Bengal"
+    },
+    {
+      "id": "ri_kv",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Kaveri",
+      "a": "Talakaveri (Karnataka)",
+      "hook": "Brahmagiri Hills"
+    },
+    {
+      "id": "ri_mh",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Mahanadi",
+      "a": "Sihawa (Chhattisgarh)",
+      "hook": "Hirakud Dam (Odisha)"
+    },
+    {
+      "id": "ri_dm",
+      "cat": "static",
+      "group": "rivers",
+      "q": "Damodar & Teesta",
+      "a": "Chota Nagpur / Sikkim",
+      "hook": "Damodar = ex-\"Sorrow of Bengal\" · Teesta = Tso Lhamo"
+    },
+    {
+      "id": "lk_lon",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Lonar Lake ★",
+      "a": "Maharashtra",
+      "hook": "Crater lake · Nov '24 PYQ"
+    },
+    {
+      "id": "lk_chi",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Chilika Lake",
+      "a": "Odisha",
+      "hook": "Largest brackish lagoon in India"
+    },
+    {
+      "id": "lk_wul",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Wular Lake",
+      "a": "Jammu & Kashmir",
+      "hook": "Largest freshwater lake in India"
+    },
+    {
+      "id": "lk_lok",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Loktak Lake",
+      "a": "Manipur",
+      "hook": "Keibul Lamjao (only floating NP)"
+    },
+    {
+      "id": "lk_pul",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Pulicat Lake",
+      "a": "AP / Tamil Nadu",
+      "hook": "Sriharikota barrier island"
+    },
+    {
+      "id": "lk_sam",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Sambhar Lake",
+      "a": "Rajasthan",
+      "hook": "Largest inland salt lake"
+    },
+    {
+      "id": "lk_pk",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Parkachik Glacier ★",
+      "a": "Ladakh",
+      "hook": "Asked in Nov 2024 Clerkship!"
+    },
+    {
+      "id": "lk_rj",
+      "cat": "static",
+      "group": "lakes",
+      "q": "Rajaji National Park ★",
+      "a": "Uttarakhand",
+      "hook": "Asked in Nov 2024 Clerkship!"
+    },
+    {
+      "id": "pl_fr",
+      "cat": "static",
+      "group": "polity",
+      "q": "Fundamental Rights",
+      "a": "Part III · Art 12–35",
+      "hook": "Borrowed from USA"
+    },
+    {
+      "id": "pl_dp",
+      "cat": "static",
+      "group": "polity",
+      "q": "DPSP",
+      "a": "Part IV · Art 36–51",
+      "hook": "Borrowed from Ireland"
+    },
+    {
+      "id": "pl_fd",
+      "cat": "static",
+      "group": "polity",
+      "q": "Fundamental Duties ★",
+      "a": "Part IVA · Art 51A (11)",
+      "hook": "Nov '24 PYQ · 42nd Amend + 86th added 11th"
+    },
+    {
+      "id": "pl_42",
+      "cat": "static",
+      "group": "polity",
+      "q": "42nd Amendment (1976)",
+      "a": "Mini-Constitution",
+      "hook": "Added Socialist, Secular, Integrity"
+    },
+    {
+      "id": "pl_44",
+      "cat": "static",
+      "group": "polity",
+      "q": "44th Amendment (1978)",
+      "a": "Right to Property → 300A",
+      "hook": "Now a legal right, not Fundamental"
+    },
+    {
+      "id": "pl_73",
+      "cat": "static",
+      "group": "polity",
+      "q": "73rd & 74th (1992)",
+      "a": "Panchayat / Municipality",
+      "hook": "11th Schedule & 12th Schedule"
+    },
+    {
+      "id": "pl_86",
+      "cat": "static",
+      "group": "polity",
+      "q": "86th Amendment (2002)",
+      "a": "Art 21A (Education)",
+      "hook": "Free education 6–14 yrs"
+    },
+    {
+      "id": "pl_num",
+      "cat": "static",
+      "group": "polity",
+      "q": "Numismatics / Capital Qs ★",
+      "a": "Coins · Abuja · Peso",
+      "hook": "Nov '24: Nigeria=Abuja, Argentina=Peso"
+    },
+    {
+      "id": "fi_law",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st Law Minister ★",
+      "a": "Dr. B. R. Ambedkar",
+      "hook": "Asked Oct 4, 2026 Misc!"
+    },
+    {
+      "id": "fi_pm",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st PM / 1st President",
+      "a": "Nehru / Rajendra Prasad",
+      "hook": "Free India (1947 / 1950)"
+    },
+    {
+      "id": "fi_hm",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st Home & Deputy PM",
+      "a": "Sardar Vallabhbhai Patel",
+      "hook": "Iron Man of India"
+    },
+    {
+      "id": "fi_ed",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st Education Minister",
+      "a": "Maulana Abul Kalam Azad",
+      "hook": "Nov 11 = National Education Day"
+    },
+    {
+      "id": "fi_df",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st Defence Minister",
+      "a": "Baldev Singh",
+      "hook": "Independent India Cabinet"
+    },
+    {
+      "id": "fi_gg",
+      "cat": "static",
+      "group": "firsts",
+      "q": "1st Indian Gov-General",
+      "a": "C. Rajagopalachari",
+      "hook": "Overall 1st free India GG: Mountbatten"
+    },
+    {
+      "id": "sc_vit",
+      "cat": "static",
+      "group": "science",
+      "q": "Vitamins Deficiency",
+      "a": "A:Night blind · B1:Beri-beri · C:Scurvy · D:Rickets · K:Clotting",
+      "hook": "E: fertility/muscle weakness"
+    },
+    {
+      "id": "sc_chm",
+      "cat": "static",
+      "group": "science",
+      "q": "Common Formulas",
+      "a": "Baking NaHCO₃ · Washing Na₂CO₃·10H₂O · Bleach CaOCl₂ · POP CaSO₄·½H₂O",
+      "hook": "Ant sting = Formic acid"
+    },
+    {
+      "id": "sc_aly",
+      "cat": "static",
+      "group": "science",
+      "q": "Alloys Composition",
+      "a": "Brass Cu+Zn · Bronze Cu+Sn · Solder Pb+Sn · Steel Fe+Cr+Ni+C",
+      "hook": "Classic 1-liner trap"
+    },
+    {
+      "id": "sc_si",
+      "cat": "static",
+      "group": "science",
+      "q": "Key SI Units",
+      "a": "Force N · Energy J · Power W · Pressure Pa · Freq Hz · Resistance Ω",
+      "hook": "Also: Laughing gas N₂O · Dry ice solid CO₂"
+    },
+    {
+      "id": "ss_bk1",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Ancient & Medieval Books",
+      "a": "Arthashastra: Kautilya · Indika: Megasthenes · Rajatarangini: Kalhana",
+      "hook": "Ain-i-Akbari: Abul Fazl · Geet Govinda: Jayadeva · Buddhacharita: Ashvaghosa"
+    },
+    {
+      "id": "ss_bk2",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Freedom Era Books",
+      "a": "Discovery of India: Nehru · Indian Struggle: S. C. Bose",
+      "hook": "Poverty & Un-British Rule: Naoroji · Hind Swaraj: Gandhi"
+    },
+    {
+      "id": "ss_day1",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Key Days (Jan–Jun)",
+      "a": "12 Jan Youth · 8 Mar Women · 22 Mar Water · 22 Apr Earth",
+      "hook": "5 Jun Environment (PYQ!) · 21 Jun Yoga"
+    },
+    {
+      "id": "ss_day2",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Key Days (Aug–Dec)",
+      "a": "29 Aug Sports · 5 Sep Teachers · 31 Oct Unity",
+      "hook": "26 Nov Constitution Day · 10 Dec Human Rights"
+    },
+    {
+      "id": "ss_brd",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Boundary Lines",
+      "a": "Radcliffe (IN–PK/BD) · McMahon (IN–CN) · Durand (PK–AF)",
+      "hook": "38th Parallel (Korea) · 49th (USA–Canada) · 17th (Vietnam)"
+    },
+    {
+      "id": "ss_trp",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "Sports Trophies (Sure-Shot)",
+      "a": "Ezra: Polo · Thomas/Uber: Badminton · Durand/IFA: Football",
+      "hook": "Aga Khan/Beighton: Hockey · Ranji/Duleep: Cricket · Ryder: Golf"
+    },
+    {
+      "id": "ss_nck1",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "City Nicknames (1)",
+      "a": "Manchester: Ahmedabad · Silicon Valley: Bengaluru · Pittsburgh: Jamshedpur",
+      "hook": "City of Joy/Palaces: Kolkata · Scotland of East: Shillong"
+    },
+    {
+      "id": "ss_nck2",
+      "cat": "static",
+      "group": "sureshot",
+      "q": "City Nicknames (2)",
+      "a": "Pink: Jaipur · Blue: Jodhpur · White/Lakes: Udaipur",
+      "hook": "Pearl City: Hyderabad · Roof of World: Pamir Knot"
+    }
+  ],
+  "QUIZ": [
+    {
+      "q": "Who assumed office as the Governor of West Bengal in March 2026?",
+      "opts": [
+        "C. V. Ananda Bose",
+        "R. N. Ravi",
+        "Jagdeep Dhankhar",
+        "La Ganesan"
+      ],
+      "ans": 1,
+      "exp": "R. N. Ravi became the 22nd Governor of West Bengal on March 12, 2026."
+    },
+    {
+      "q": "Which country won the FIFA World Cup 2026?",
+      "opts": [
+        "Argentina",
+        "France",
+        "Spain",
+        "Brazil"
+      ],
+      "ans": 2,
+      "exp": "Spain defeated Argentina 1–0 in extra time in the first 48-team World Cup."
+    },
+    {
+      "q": "Who defeated New Zealand to win the ICC Men's T20 World Cup 2026?",
+      "opts": [
+        "Australia",
+        "India",
+        "England",
+        "South Africa"
+      ],
+      "ans": 1,
+      "exp": "India won by 96 runs to defend the T20 World Cup title back-to-back."
+    },
+    {
+      "q": "Which city hosts the 2026 BRICS Summit?",
+      "opts": [
+        "Kazan",
+        "Rio de Janeiro",
+        "New Delhi",
+        "Johannesburg"
+      ],
+      "ans": 2,
+      "exp": "India hosts the 2026 BRICS Summit in New Delhi; USA hosts G20 (Miami)."
+    },
+    {
+      "q": "Who won the 2026 Nobel Prize in Literature?",
+      "opts": [
+        "Han Kang",
+        "Anne Carson",
+        "Salman Rushdie",
+        "M. John Harrison"
+      ],
+      "ans": 1,
+      "exp": "Canadian poet Anne Carson won the 2026 Nobel Literature Prize (M. John Harrison won Booker 2026)."
+    },
+    {
+      "q": "Neora Valley National Park is located in which district of West Bengal?",
+      "opts": [
+        "Darjeeling",
+        "Kalimpong",
+        "Jalpaiguri",
+        "Alipurduar"
+      ],
+      "ans": 1,
+      "exp": "Classic trap! After Kalimpong split from Darjeeling in 2017, Neora Valley falls in Kalimpong district."
+    },
+    {
+      "q": "According to Census 2011, which WB district has the HIGHEST literacy rate?",
+      "opts": [
+        "Kolkata",
+        "Purba Medinipur",
+        "North 24 Parganas",
+        "Darjeeling"
+      ],
+      "ans": 1,
+      "exp": "Purba Medinipur leads WB literacy at 87.02% (lowest: Uttar Dinajpur 59.07%)."
+    },
+    {
+      "q": "Which is the State Animal of West Bengal?",
+      "opts": [
+        "Royal Bengal Tiger",
+        "One-horned Rhino",
+        "Fishing Cat",
+        "Red Panda"
+      ],
+      "ans": 2,
+      "exp": "Fishing Cat (Baghrol / Mecho Biral) is WB's state animal."
+    },
+    {
+      "q": "How many total medals did India win at the 2026 Asian Games (Aichi-Nagoya)?",
+      "opts": [
+        "69",
+        "85",
+        "107",
+        "92"
+      ],
+      "ans": 1,
+      "exp": "India finished 4th with 85 medals (21 Gold, 27 Silver, 37 Bronze); China topped with 341."
+    },
+    {
+      "q": "Who is the current Chief Justice of India (Dec 2026)?",
+      "opts": [
+        "Justice Sanjiv Khanna",
+        "Justice B. R. Gavai",
+        "Justice Surya Kant",
+        "Justice D. Y. Chandrachud"
+      ],
+      "ans": 2,
+      "exp": "Justice Surya Kant took office as the 53rd CJI on Nov 24, 2025."
+    },
+    {
+      "q": "Who was the chief architect of Prarthana Samaj in Maharashtra?",
+      "opts": [
+        "Dayanand Saraswati",
+        "Jyotirao Phule",
+        "M. G. Ranade",
+        "Debendranath Tagore"
+      ],
+      "ans": 2,
+      "exp": "Asked in Oct 4, 2026 Misc Prelims! Founded by Atmaram Pandurang (1867); chief architect M. G. Ranade."
+    },
+    {
+      "q": "Who wrote the famous play \"Nil Darpan\" on the Indigo Revolt?",
+      "opts": [
+        "Bankim Chandra",
+        "Dinabandhu Mitra",
+        "Rabindranath Tagore",
+        "Sarat Chandra"
+      ],
+      "ans": 1,
+      "exp": "Dinabandhu Mitra wrote Nil Darpan; Michael Madhusudan Dutt translated it into English."
+    },
+    {
+      "q": "Who was the first Education Minister of independent India?",
+      "opts": [
+        "Dr. B. R. Ambedkar",
+        "Sardar Patel",
+        "Maulana Abul Kalam Azad",
+        "C. Rajagopalachari"
+      ],
+      "ans": 2,
+      "exp": "Sister Q to Oct '26 Misc (1st Law Minister = Ambedkar). Azad's birthday (Nov 11) is National Education Day."
+    },
+    {
+      "q": "Where is the headquarters of the Food and Agriculture Organization (FAO)?",
+      "opts": [
+        "Geneva",
+        "Paris",
+        "Rome",
+        "Vienna"
+      ],
+      "ans": 2,
+      "exp": "Food = Rome (Italy)! Geneva has WHO/ILO/WTO/WMO; Paris has UNESCO; Vienna has IAEA/OPEC."
+    },
+    {
+      "q": "Mohiniyattam is a classical dance form of which state?",
+      "opts": [
+        "Tamil Nadu",
+        "Andhra Pradesh",
+        "Kerala",
+        "Odisha"
+      ],
+      "ans": 2,
+      "exp": "Asked in Nov 2024 Clerkship! Kerala has BOTH Kathakali and Mohiniyattam."
+    },
+    {
+      "q": "Which Amendment added Fundamental Duties (Part IVA, Art 51A) to the Constitution?",
+      "opts": [
+        "44th",
+        "42nd",
+        "73rd",
+        "86th"
+      ],
+      "ans": 1,
+      "exp": "42nd Amendment (1976) added 10 duties; 86th Amendment (2002) added the 11th duty."
+    },
+    {
+      "q": "Which Indian lake is a famous crater lake (also asked in Nov 2024 Clerkship)?",
+      "opts": [
+        "Chilika",
+        "Wular",
+        "Lonar",
+        "Loktak"
+      ],
+      "ans": 2,
+      "exp": "Lonar Lake is in Maharashtra. Chilika = Odisha lagoon, Wular = J&K freshwater, Loktak = Manipur floating."
+    },
+    {
+      "q": "What is the chemical formula of Baking Soda?",
+      "opts": [
+        "Na₂CO₃·10H₂O",
+        "NaHCO₃",
+        "CaOCl₂",
+        "CaSO₄·½H₂O"
+      ],
+      "ans": 1,
+      "exp": "Baking soda = Sodium bicarbonate (NaHCO₃). Washing soda = Na₂CO₃·10H₂O."
+    },
+    {
+      "q": "ISRO's SpaDeX mission (Jan 2025) demonstrated which milestone?",
+      "opts": [
+        "Venus orbit",
+        "Autonomous space docking",
+        "Solar flare imaging",
+        "Crewed reentry"
+      ],
+      "ans": 1,
+      "exp": "SpaDeX (PSLV-C60) made India the 4th nation to demonstrate autonomous space docking."
+    },
+    {
+      "q": "Who won the Dadasaheb Phalke Award at the 72nd National Film Awards (Sept 2026)?",
+      "opts": [
+        "Mithun Chakraborty",
+        "Anant Nag",
+        "Amitabh Bachchan",
+        "Waheeda Rehman"
+      ],
+      "ans": 1,
+      "exp": "Veteran actor Anant Nag received the Dadasaheb Phalke Award in Sept 2026."
+    }
+  ],
+  "TIMELINE": [
+    {
+      "yr": "1757",
+      "t": "Battle of Plassey",
+      "s": "2019 PYQ"
+    },
+    {
+      "yr": "1764",
+      "t": "Battle of Buxar",
+      "s": "Company rule"
+    },
+    {
+      "yr": "1857",
+      "t": "First War of Ind.",
+      "s": "Mangal Pandey"
+    },
+    {
+      "yr": "1885",
+      "t": "INC Founded",
+      "s": "Bombay · Hume"
+    },
+    {
+      "yr": "1905",
+      "t": "Bengal Partition",
+      "s": "Curzon · Swadeshi"
+    },
+    {
+      "yr": "1919",
+      "t": "Jallianwala Bagh",
+      "s": "13 Apr · Amritsar"
+    },
+    {
+      "yr": "1920",
+      "t": "Non-Cooperation",
+      "s": "Gandhian Era"
+    },
+    {
+      "yr": "1930",
+      "t": "Dandi / CDM",
+      "s": "Salt Satyagraha"
+    },
+    {
+      "yr": "1942",
+      "t": "Quit India",
+      "s": "Do or Die"
+    },
+    {
+      "yr": "1947",
+      "t": "Independence",
+      "s": "15 Aug"
+    },
+    {
+      "yr": "1948",
+      "t": "Gandhi Shot",
+      "s": "30 Jan · 2019 PYQ"
+    }
+  ],
+  "WEIGHTAGE": [
+    {
+      "label": "Current Affairs",
+      "mid": 10,
+      "range": "8–12",
+      "color": "var(--chart-1)"
+    },
+    {
+      "label": "Geography (IN + WB)",
+      "mid": 8,
+      "range": "6–10",
+      "color": "var(--chart-2)"
+    },
+    {
+      "label": "Static GK & Misc.",
+      "mid": 7.5,
+      "range": "5–10",
+      "color": "var(--chart-3)"
+    },
+    {
+      "label": "History & INM",
+      "mid": 7,
+      "range": "5–9",
+      "color": "var(--chart-4)"
+    },
+    {
+      "label": "General Science",
+      "mid": 4,
+      "range": "2–6",
+      "color": "var(--chart-5)"
+    },
+    {
+      "label": "Polity & Economy",
+      "mid": 3.5,
+      "range": "1–4",
+      "color": "var(--chart-6)"
+    }
+  ]
+}
