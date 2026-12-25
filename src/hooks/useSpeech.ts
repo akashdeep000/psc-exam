@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { audioUrl } from '../lib/audio'
-import { cleanForSpeech } from '../lib/speechText'
+import { cleanForSpeech, ttsTextForClip } from '../lib/speechText'
 import type { Lang } from '../types'
 
 export interface SpeechOptions {
@@ -42,12 +42,12 @@ function estimateDurationMs(text: string, rate: number): number {
 }
 
 /**
- * Edge Neural TTS playback with a browser Web Speech fallback.
+ * Bundled neural TTS playback with a browser Web Speech fallback.
  *
  * Every call receives the text plus an optional clip key. If the bundled
- * Edge TTS MP3 exists, it is played first. If the file is missing/blocked
- * (for example an uncached clip while offline), the browser's own speech
- * synthesis reads the same text. If neither is available, the caller's
+ * TTS MP3 exists, it is played first. If the file is missing/blocked (for
+ * example an uncached clip while offline), the browser's own speech synthesis
+ * reads the same separate TTS script. If neither is available, the caller's
  * timed caption flow still advances.
  */
 export function useSpeech(options: SpeechOptions) {
@@ -113,6 +113,10 @@ export function useSpeech(options: SpeechOptions) {
       if (!current.enabled) return false
 
       const lang = language ?? current.lang
+      // The spoken script is separate from the on-screen text.
+      const spokenText = clipKey
+        ? ttsTextForClip(clipKey, lang, text)
+        : cleanForSpeech(text)
       stop()
 
       let finished = false
@@ -155,10 +159,9 @@ export function useSpeech(options: SpeechOptions) {
 
       const startBrowserTts = (): boolean => {
         if (!supported) return false
-        const clean = cleanForSpeech(text)
-        if (!clean) return false
+        if (!spokenText) return false
 
-        utterance = new SpeechSynthesisUtterance(clean)
+        utterance = new SpeechSynthesisUtterance(spokenText)
         utterance.lang = LANGUAGE_TAGS[lang]
         utterance.rate = current.rate
         utterance.pitch = 1
@@ -175,7 +178,7 @@ export function useSpeech(options: SpeechOptions) {
         activeUtteranceRef.current = utterance
         watchdog = window.setTimeout(
           finish,
-          estimateDurationMs(clean, current.rate),
+          estimateDurationMs(spokenText, current.rate),
         )
 
         try {
@@ -211,7 +214,7 @@ export function useSpeech(options: SpeechOptions) {
           audio.addEventListener('error', fallbackToBrowser, { once: true })
           watchdog = window.setTimeout(
             finish,
-            estimateDurationMs(text, current.rate) + 3500,
+            estimateDurationMs(spokenText, current.rate) + 3500,
           )
 
           const playPromise = audio.play()

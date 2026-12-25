@@ -9,7 +9,11 @@ import {
 import { useNow } from '../hooks/useNow'
 import type { useSpeech } from '../hooks/useSpeech'
 import { t } from '../lib/copy'
-import { UI_SPEECH, SPEECH_VOICES } from '../lib/speechText'
+import {
+  DEFAULT_TTS_PROVIDER,
+  TTS_VOICES,
+  UI_SPEECH,
+} from '../lib/speechText'
 import { isDue, isMastered, isWeak } from '../lib/srs'
 import type { Settings, SprintState } from '../types'
 
@@ -149,6 +153,8 @@ export function SprintPage({
   useEffect(() => {
     return () => stopSpeech()
   }, [stopSpeech])
+
+  const activeVoices = TTS_VOICES[DEFAULT_TTS_PROVIDER]
 
   return (
     <section
@@ -385,13 +391,13 @@ export function SprintPage({
           <div className="voice-card">
             <div className="voice-row">
               <span className="voice-flag">EN</span>
-              <span className="voice-name">Neerja</span>
-              <code>{SPEECH_VOICES.en}</code>
+              <span className="voice-name">{activeVoices.en.name}</span>
+              <code>{activeVoices.en.model}</code>
             </div>
             <div className="voice-row">
               <span className="voice-flag is-bn">বাং</span>
-              <span className="voice-name">Tanishaa</span>
-              <code>{SPEECH_VOICES.bn}</code>
+              <span className="voice-name">{activeVoices.bn.name}</span>
+              <code>{activeVoices.bn.model}</code>
             </div>
           </div>
           <button

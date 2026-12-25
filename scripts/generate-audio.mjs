@@ -1,21 +1,27 @@
 #!/usr/bin/env node
 /**
- * Generates the bundled Edge Neural TTS clips in public/audio.
+ * Generates the bundled neural TTS clips in public/audio.
  *
- * Edge TTS is synthesized at build time and committed as MP3 files so the
- * static app can play the same neural voices in Chrome, Safari, Firefox and
- * Edge (the edge-tts-universal browser build only works inside Edge itself).
+ * Audio is synthesized at build time and committed as MP3 files, so the static
+ * app can play the same voices in every browser without shipping an API key.
+ * The spoken script is separate from the on-screen text (see src/data/tts.ts
+ * and src/lib/speechText.ts).
  *
- * Requirements:
- *   pip install edge-tts
- *   EDGE_TTS_BIN=/path/to/edge-tts pnpm generate:audio
+ * Default provider: Deepgram
+ *   DEEPGRAM_API_KEY=... pnpm generate:audio --force
+ *   English: flux-hannah-en · Bengali: flux-sumaiya-bn
+ *
+ * Optional provider: Microsoft Edge TTS (requires the Python `edge-tts` CLI)
+ *   EDGE_TTS_BIN=edge-tts pnpm generate:audio --provider=edge --force
  *
  * Options:
- *   --force            regenerate files that already exist
- *   --concurrency=3   parallel synthesis requests
+ *   --force              regenerate files that already exist
+ *   --concurrency=4     parallel synthesis requests
+ *   --only=ui            only generate keys starting with this prefix
+ *   --provider=deepgram  deepgram (default) or edge
  */
 import { spawn } from 'node:child_process'
-import { mkdir, stat } from 'node:fs/promises'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
@@ -23,14 +29,19 @@ import { createServer } from 'vite'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const force = args.includes('--force')
-const concurrencyArg = args.find((arg) => arg.startsWith('--concurrency='))
-const concurrency = Math.max(
-  1,
-  Number(concurrencyArg?.split('=')[1] ?? 3) || 3,
-)
+const option = (name) => {
+  const prefix = `--${name}=`
+  const hit = args.find((arg) => arg.startsWith(prefix))
+  return hit ? hit.slice(prefix.length) : ''
+}
+const concurrency = Math.max(1, Number(option('concurrency')) || 4)
+const provider = option('provider') || process.env.TTS_PROVIDER || 'deepgram'
+const only = option('only')
 const edgeBin = process.env.EDGE_TTS_BIN || 'edge-tts'
+const deepgramKey = process.env.DEEPGRAM_API_KEY || ''
 const MIN_BYTES = 1000
 const LANGS = ['en', 'bn']
+const DEEPGRAM_URL = 'https://api.deepgram.com/v2/speak'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -49,18 +60,18 @@ async function loadClipManifest() {
     const clips = []
     const seen = new Set()
 
-    const add = (key, lang, text) => {
-      if (!text || !text.trim()) return
+    const add = (key, lang, displayText) => {
+      if (!displayText || !displayText.trim()) return
       const relative = `audio/${key}.${lang}.mp3`
       if (seen.has(relative)) return
       seen.add(relative)
       clips.push({
         key,
         lang,
-        text,
+        // The spoken script is separate from the on-screen text.
+        text: speech.ttsTextForClip(key, lang, displayText),
         relative,
         file: path.join(root, 'public', relative),
-        voice: speech.SPEECH_VOICES[lang],
       })
     }
 
@@ -100,19 +111,19 @@ async function loadClipManifest() {
       }
     }
 
-    return clips
+    return { clips, speech }
   } finally {
     await server.close()
   }
 }
 
-function synthesize(clip) {
+function synthesizeEdge(clip, voiceModel) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       edgeBin,
       [
         '--voice',
-        clip.voice,
+        voiceModel,
         '--rate=+0%',
         '--text',
         clip.text,
@@ -138,8 +149,79 @@ function synthesize(clip) {
   })
 }
 
+async function synthesizeDeepgram(clip, voiceModel) {
+  const url = `${DEEPGRAM_URL}?model=${encodeURIComponent(voiceModel)}&speed=1&expressivity=0`
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Token ${deepgramKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ text: clip.text }),
+    signal: AbortSignal.timeout(45_000),
+  })
+  if (!response.ok) {
+    const body = await response.text().catch(() => '')
+    throw new Error(
+      `Deepgram HTTP ${response.status}: ${body.slice(0, 300)}`,
+    )
+  }
+  const audio = Buffer.from(await response.arrayBuffer())
+  await writeFile(clip.file, audio)
+}
+
+const { clips: allClips, speech } = await loadClipManifest()
+const voices = speech.TTS_VOICES[provider]
+if (!voices) {
+  console.error(
+    `Unknown provider "${provider}". Use --provider=deepgram or --provider=edge.`,
+  )
+  process.exit(1)
+}
+if (provider === 'deepgram' && !deepgramKey) {
+  console.error(
+    'DEEPGRAM_API_KEY is required for --provider=deepgram. Export it in your shell (never commit it).',
+  )
+  process.exit(1)
+}
+
+let clips = allClips
+if (only) clips = clips.filter((clip) => clip.key.startsWith(only))
+
+// If the provider or a voice changed since the last full run, old MP3 files
+// are stale even though their file size looks valid. Rebuild them.
+let forceAll = force
+if (clips.length === allClips.length) {
+  try {
+    const previous = JSON.parse(
+      await readFile(path.join(root, 'public', 'audio', 'manifest.json'), 'utf8'),
+    )
+    const voiceChanged =
+      previous?.provider !== provider ||
+      previous?.voices?.en?.model !== voices.en.model ||
+      previous?.voices?.bn?.model !== voices.bn.model
+    if (voiceChanged && !forceAll) {
+      console.log('Provider or voice changed since last run: regenerating all clips.')
+      forceAll = true
+    }
+  } catch {
+    // No manifest yet: normal first run.
+  }
+}
+
+console.log(
+  `${provider === 'deepgram' ? 'Deepgram' : 'Edge'} TTS: ${clips.length} clips ` +
+    `(English: ${voices.en.model}, Bengali: ${voices.bn.model})`,
+)
+
+let cursor = 0
+let generated = 0
+let skipped = 0
+const failures = []
+let lastLogged = 0
+
 async function processClip(clip) {
-  if (!force) {
+  if (!forceAll) {
     try {
       const existing = await stat(clip.file)
       if (existing.size >= MIN_BYTES) return 'skipped'
@@ -151,7 +233,12 @@ async function processClip(clip) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       await mkdir(path.dirname(clip.file), { recursive: true })
-      await synthesize(clip)
+      const voiceModel = voices[clip.lang].model
+      if (provider === 'deepgram') {
+        await synthesizeDeepgram(clip, voiceModel)
+      } else {
+        await synthesizeEdge(clip, voiceModel)
+      }
       const result = await stat(clip.file)
       if (result.size < MIN_BYTES) {
         throw new Error(`file too small (${result.size} bytes)`)
@@ -168,20 +255,6 @@ async function processClip(clip) {
   }
   return { error: 'unknown error' }
 }
-
-const onlyArg = args.find((arg) => arg.startsWith('--only='))
-const only = onlyArg ? onlyArg.slice('--only='.length) : ''
-let clips = await loadClipManifest()
-if (only) clips = clips.filter((clip) => clip.key.startsWith(only))
-console.log(
-  `Edge TTS: ${clips.length} clips to check (voices: ${[...new Set(clips.map((c) => c.voice))].join(', ')})`,
-)
-
-let cursor = 0
-let generated = 0
-let skipped = 0
-const failures = []
-let lastLogged = 0
 
 async function worker() {
   while (true) {
@@ -209,6 +282,26 @@ async function worker() {
 }
 
 await Promise.all(Array.from({ length: concurrency }, () => worker()))
+
+if (failures.length === 0 && clips.length === allClips.length) {
+  await writeFile(
+    path.join(root, 'public', 'audio', 'manifest.json'),
+    `${JSON.stringify(
+      {
+        provider,
+        voices: {
+          en: voices.en,
+          bn: voices.bn,
+        },
+        totalClips: allClips.length,
+        lastRunClips: clips.length,
+        generatedAt: new Date().toISOString(),
+      },
+      null,
+      2,
+    )}\n`,
+  )
+}
 
 console.log(
   `DONE: ${generated} generated, ${skipped} skipped, ${failures.length} failed`,

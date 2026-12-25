@@ -23,9 +23,9 @@ export const UI = {
     en: 'First tap starts the audio. Use ↑ ↓, Space or swipe after starting.',
     bn: 'প্রথম ট্যাপেই অডিও শুরু হবে। শুরু করার পর ↑ ↓, Space বা সোয়াইপ ব্যবহার করুন।',
   },
-  edgeVoiceReady: {
-    en: 'Edge Neural audio · English + বাংলা',
-    bn: 'এজ নিউরাল অডিও · English + বাংলা',
+  neuralVoiceReady: {
+    en: 'Neural audio · English + বাংলা',
+    bn: 'নিউরাল অডিও · English + বাংলা',
   },
 
   think: { en: 'Think…', bn: 'ভাবুন…' },
@@ -158,12 +158,12 @@ export const UI = {
   },
   practiceWeak: { en: 'Practice weak', bn: 'দুর্বলগুলো অনুশীলন করুন' },
   settingsTitle: { en: 'Voice & settings', bn: 'ভয়েস ও সেটিংস' },
-  voiceLabel: { en: 'Edge Neural voice', bn: 'এজ নিউরাল ভয়েস' },
+  voiceLabel: { en: 'Deepgram neural voice', bn: 'ডিপগ্রাম নিউরাল ভয়েস' },
   voiceHint: {
-    en: 'English: Neerja (en-IN) · বাংলা: Tanishaa (bn-IN). Microsoft Edge TTS audio is generated in advance and bundled, so it plays in Chrome, Safari, Firefox and Edge.',
-    bn: 'ইংরেজি: নীরজা (en-IN) · বাংলা: তনিষা (bn-IN)। মাইক্রোসফট এজ টিটিএস দিয়ে আগেই অডিও তৈরি করা, তাই Chrome, Safari, Firefox ও Edge-এ চলে।',
+    en: 'English: Hannah (flux-hannah-en) · বাংলা: Sumaiya (flux-sumaiya-bn). Deepgram TTS audio is generated in advance and bundled, so it plays in Chrome, Safari, Firefox and Edge.',
+    bn: 'ইংরেজি: হান্না (flux-hannah-en) · বাংলা: সুমাইয়া (flux-sumaiya-bn)। ডিপগ্রাম টিটিএস দিয়ে আগেই অডিও তৈরি করা, তাই Chrome, Safari, Firefox ও Edge-এ চলে।',
   },
-  testVoice: { en: 'Test Edge voice', bn: 'এজ ভয়েস শুনুন' },
+  testVoice: { en: 'Test neural voice', bn: 'নিউরাল ভয়েস শুনুন' },
   autoplayLabel: { en: 'Auto-advance reels', bn: 'রিল নিজে থেকে এগোবে' },
   audioLabel: { en: 'Neural audio', bn: 'নিউরাল অডিও' },
   sfxLabel: { en: 'Chimes & feedback sounds', bn: 'ঘণ্টা ও ফিডব্যাক শব্দ' },
@@ -174,12 +174,12 @@ export const UI = {
   },
   resetDone: { en: 'Progress reset', bn: 'অগ্রগতি মুছে ফেলা হয়েছে' },
   browserTts: {
-    en: 'Edge TTS · bundled MP3 clips · no API key needed at runtime',
-    bn: 'এজ TTS · সঙ্গে থাকা MP3 অডিও · চলার সময় কোনো API key লাগে না',
+    en: 'Deepgram TTS · bundled MP3 clips · no API key needed at runtime',
+    bn: 'ডিপগ্রাম TTS · সঙ্গে থাকা MP3 অডিও · চলার সময় কোনো API key লাগে না',
   },
   audioFallbackNote: {
-    en: 'If an Edge clip cannot load, the app falls back to the browser voice (or captions).',
-    bn: 'কোনো এজ অডিও না চললে অ্যাপ ব্রাউজারের ভয়েস (বা লেখা) ব্যবহার করবে।',
+    en: 'If a neural clip cannot load, the app falls back to the browser voice (or captions).',
+    bn: 'কোনো নিউরাল অডিও না চললে অ্যাপ ব্রাউজারের ভয়েস (বা লেখা) ব্যবহার করবে।',
   },
 } as const
 

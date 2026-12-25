@@ -56,7 +56,7 @@ export default defineConfig({
             urlPattern: /\/audio\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'reel-recall-audio-v1',
+              cacheName: 'reel-recall-audio-v2',
               expiration: {
                 maxEntries: 900,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

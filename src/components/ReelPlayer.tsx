@@ -792,8 +792,8 @@ export function ReelPlayer({
                 {t(lang, 'captionsOnly')}
               </button>
             </div>
-            <p className="eyebrow edge-voice-note">
-              {t(lang, 'edgeVoiceReady')}
+            <p className="eyebrow voice-note-line">
+              {t(lang, 'neuralVoiceReady')}
             </p>
             <p className="micro center">{t(lang, 'firstTapHint')}</p>
           </div>

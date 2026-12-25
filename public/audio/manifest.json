@@ -1,0 +1,16 @@
+{
+  "provider": "deepgram",
+  "voices": {
+    "en": {
+      "name": "Hannah",
+      "model": "flux-hannah-en"
+    },
+    "bn": {
+      "name": "Sumaiya",
+      "model": "flux-sumaiya-bn"
+    }
+  },
+  "totalClips": 710,
+  "lastRunClips": 710,
+  "generatedAt": "2026-12-25T18:55:39.406Z"
+}
