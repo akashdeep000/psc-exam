@@ -2,8 +2,13 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
 
+// GitHub Pages project sites live under /<repo>/. Local dev and preview use "/".
+const rawBase = process.env.VITE_BASE_PATH || '/'
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -18,8 +23,8 @@ export default defineConfig({
         background_color: '#070a12',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         lang: 'en',
         icons: [
           {

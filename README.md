@@ -4,6 +4,8 @@
 
 # Reel Recall — WBPSC Clerkship GK
 
+**Live app:** <https://akashdeep000.github.io/psc-exam/>
+
 A mobile-first, offline-ready React app that turns the WBPSC Clerkship GK memory hub into short **audio-visual reels**. Related facts are grouped into one reel, each reel ends with a quick quiz, and anything missed comes back **2 reels later** through the Miss-Loop.
 
 ## Run it
@@ -16,6 +18,8 @@ pnpm preview    # serve the built app
 pnpm test       # Vitest (data integrity, Miss-Loop, SRS, saved state)
 pnpm lint       # oxlint
 ```
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds with `VITE_BASE_PATH=/psc-exam/` and deploys `dist/` to GitHub Pages on every push to `main`.
 
 ## What's inside
 
